@@ -24,8 +24,7 @@ graphics and need only two packages:
 install.packages(c("data.table", "Matrix"))
 ```
 
-No figure needs PeakFuseR itself. One preparation script does, and only if you choose to
-rebuild its cache; see Rebuilding the cached inputs. The package (v1.1.2) is at
+No figure needs PeakFuseR itself. The package (v1.1.2) is at
 https://github.com/WrightLabScience/PeakFuseR.
 
 ## Reproducing the figures

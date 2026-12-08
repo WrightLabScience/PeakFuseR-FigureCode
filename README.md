@@ -32,7 +32,7 @@ https://github.com/WrightLabScience/PeakFuseR.
 ```
 .
 ├── MasterScript.R
-├── _common/
+├── common/
 │   └── figure_common.R
 ├── figure_01_peakfuser_schematic/
 ├── figure_02_mtbls79_pareto/
@@ -176,7 +176,7 @@ zero-truncation correction.
 
 **Figures:** `figureS5_detection_probability.pdf`, `.png`
 
-## _common
+## common
 
 `figure_common.R` holds the paths, colours and type sizes the figures share, so the panels
 of different figures match.
@@ -185,11 +185,10 @@ of different figures match.
 
 Two replicate-by-feature matrices, `dimspy_repmat_trained_blankfilt.RDS` (126 MB) and
 `dimspy_repmat_trained_noblankfilt.RDS` (159 MB), exceed what this repository can hold and
-are deposited at [Zenodo DOI PLACEHOLDER, NEEDS TO BE ADDED].
+are deposited at Zenodo under DOI [10.5281/zenodo.24969213](https://doi.org/10.5281/zenodo.24969213).
 
-Download the archive, unpack it, and put both files in
-`figure_04_aed_validation/data/dimspy_repmat/`. Figure 4 reports the path it wants if either
-is missing. **Every other figure runs without them**.
+Download both files and put them in `figure_04_aed_validation/data/dimspy_repmat/`. Figure 4
+reports the path it wants if either is missing. **Every other figure runs without them**.
 
 Figure 4 reads these two matrices only to drop features seen in a single replicate.
 

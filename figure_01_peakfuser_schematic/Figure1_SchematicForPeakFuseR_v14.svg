@@ -4,7 +4,7 @@
    font-family="Arial, 'Helvetica Neue', sans-serif"
    version="1.1"
    id="svg78"
-   sodipodi:docname="Figure1_SchematicForPeakFuseR_v13.svg"
+   sodipodi:docname="Figure1_SchematicForPeakFuseR_v14.svg"
    inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
    inkscape:export-filename="../paper1_figures/outputs/figure1_v2.pdf"
    inkscape:export-xdpi="200"
@@ -22,16 +22,16 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="0.97813599"
-     inkscape:cx="354.7564"
-     inkscape:cy="299.03817"
+     inkscape:zoom="1.168223"
+     inkscape:cx="300.45633"
+     inkscape:cy="286.33231"
      inkscape:window-width="1512"
      inkscape:window-height="840"
      inkscape:window-x="0"
      inkscape:window-y="38"
      inkscape:window-maximized="0"
      inkscape:current-layer="svg78"
-     inkscape:export-bgcolor="#5e5e5e00" /><!-- ============================================================= --><!-- Figure 1 - Option H : Algorithmic flowchart, phase-tinted      --><!-- Same structure as Option G with light step-region tints.      --><!-- ============================================================= --><defs
+     inkscape:export-bgcolor="#ffffff00" /><!-- ============================================================= --><!-- Figure 1 - Option H : Algorithmic flowchart, phase-tinted      --><!-- Same structure as Option G with light step-region tints.      --><!-- ============================================================= --><defs
      id="defs1"><inkscape:path-effect
        effect="bspline"
        id="path-effect21"
@@ -887,7 +887,15 @@
        preserveAspectRatio="xMidYMid"><path
          d="M 0,0 10,5 0,10 Z"
          fill="#1a1a1a"
-         id="path1-5-9-5" /></marker></defs><!-- phase-region tints (behind the flow) --><!-- ===================== HEADER ===================== --><g
+         id="path1-5-9-5" /></marker><clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath20"><rect
+         style="opacity:0.822222;fill:#000000;stroke:#000000;stroke-width:0.7302"
+         id="rect23"
+         width="320.67484"
+         height="68.890434"
+         x="-0.39831039"
+         y="-3.941185" /></clipPath></defs><!-- phase-region tints (behind the flow) --><!-- ===================== HEADER ===================== --><g
      inkscape:groupmode="layer"
      id="layer1"
      inkscape:label="Layer2"
@@ -899,7 +907,10 @@
        textLength="10.03"
        lengthAdjust="spacingAndGlyphs"
        id="text33"
-       transform="matrix(1.4489081,0,0,1.3333333,338.27455,434.14207)">1000</text></g><!-- ===================== INPUT ===================== --><!-- ===================== STEP 1 BOXES ===================== --><!-- 1 annotate --><!-- 2 GMM clustering (with agglomerative loop) --><!-- agglomerative merge loop on the left --><!-- 3 overlap reconcile --><!-- 4 min_fraction filter --><!-- 5 ringing --><!-- 6 collapse --><!-- per-file output note --><!-- ===================== STEP 2 BOXES ===================== --><!-- 7 build_global_reference --><!-- 8 calibrate --><!-- 9 score overlap --><!-- QC decision diamond --><!-- NO branch to discard --><!-- YES branch down --><!-- QC table note --><!-- ===================== STEP 3 BOXES ===================== --><!-- 10 join_replicates --><!-- 11 detection model --><!-- 12 find_true_centroids --><!-- 13 map_to_master --><!-- blanks decision --><!-- NO bypass right (skips subtraction, merges just above output) --><!-- YES down --><!-- subtract box --><!-- ===================== OUTPUT ===================== --><!-- ===================== PHASE BRACKETS (right) ===================== --><!-- Step 1 --><!-- Step 2 --><!-- Step 3 --><!-- ===================== ITERATION LABELS (far left) ===================== --><text
+       transform="matrix(1.7662798,0,0,1.3333333,260.78319,434.14207)"
+       inkscape:export-filename="Figure1_SchematicForPeakFuseR_v14.png"
+       inkscape:export-xdpi="200"
+       inkscape:export-ydpi="200">1000</text></g><!-- ===================== INPUT ===================== --><!-- ===================== STEP 1 BOXES ===================== --><!-- 1 annotate --><!-- 2 GMM clustering (with agglomerative loop) --><!-- agglomerative merge loop on the left --><!-- 3 overlap reconcile --><!-- 4 min_fraction filter --><!-- 5 ringing --><!-- 6 collapse --><!-- per-file output note --><!-- ===================== STEP 2 BOXES ===================== --><!-- 7 build_global_reference --><!-- 8 calibrate --><!-- 9 score overlap --><!-- QC decision diamond --><!-- NO branch to discard --><!-- YES branch down --><!-- QC table note --><!-- ===================== STEP 3 BOXES ===================== --><!-- 10 join_replicates --><!-- 11 detection model --><!-- 12 find_true_centroids --><!-- 13 map_to_master --><!-- blanks decision --><!-- NO bypass right (skips subtraction, merges just above output) --><!-- YES down --><!-- subtract box --><!-- ===================== OUTPUT ===================== --><!-- ===================== PHASE BRACKETS (right) ===================== --><!-- Step 1 --><!-- Step 2 --><!-- Step 3 --><!-- ===================== ITERATION LABELS (far left) ===================== --><text
      x="363.92273"
      y="713.07367"
      text-anchor="middle"
@@ -2199,7 +2210,8 @@
      y="199.10759" /><g
      class="svglite"
      id="g18-6"
-     transform="matrix(1.4066221,0,0,1.3333333,263,435)"><defs
+     transform="matrix(1.4066221,0,0,1.3333333,263,435)"
+     clip-path="url(#clipPath20)"><defs
        id="defs2-3"><style
          type="text/css"
          id="style20"><![CDATA[

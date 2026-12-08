@@ -11,25 +11,27 @@
 suppressPackageStartupMessages(library(data.table))
 FIG_DIR <- dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[1])))
-source(file.path(FIG_DIR, "..", "_common", "figure_common.R"))
+source(file.path(FIG_DIR, "..", "common", "figure_common.R"))
 
 rec <- as.data.table(read.csv(cb_csv, stringsAsFactors = FALSE))
 rec_tol <- as.data.table(read.csv(cb_tolmean_csv, stringsAsFactors = FALSE))
-pick_ppm <- 4
+pure <- as.data.table(read.csv(cb_pure_csv, stringsAsFactors = FALSE))
+pick_ppm <- 2
 tolerances <- sort(unique(rec$tol))
 rec[, uM := cb_conc[match(conc, sort(unique(conc)))]]
 pipe_col <- c(PeakFuseR = peakfuser_col, DIMSpy = dimspy_col)
 pipe_pch <- c(PeakFuseR = 16, DIMSpy = 17)
+pure_pch <- 5 # single-compound wells, shown for reference; colour separates the pipelines
 y_ticks <- seq(0, 1, by = 0.2)   # a fraction, so never labelled above 1
 # headroom differs by variant; the two panels of one figure use the same limits so the
 # curves are directly comparable, but each carries its own axis because panel B is a mean
 
-# slanted tick labels placed a fixed fraction below the axis, so the two panels -- which share
-# ylim and therefore usr -- put their labels at the same height
-axis_slant <- function(at) {
+# mtext rather than axis labels: neighbouring concentrations differ by a factor of two, so
+# axis() judges them as overlapping and silently drops every other one. Both panels go through
+# here, so their tick labels share one size and one baseline and the two axis titles line up.
+tick_labels <- function(at, lab = at) {
   axis(1, at = at, labels = FALSE)
-  usr <- par("usr")
-  text(at, usr[3] - diff(usr[3:4]) * 0.05, at, srt = 45, adj = 1, xpd = NA, cex = 0.9)
+  mtext(lab, side = 1, at = at, line = 0.40, cex = 0.84)
 }
 # a zero-height bar has no defined angle and R would skip it with a warning
 err_bars <- function(x, lo, hi, col, lwd) {
@@ -50,7 +52,7 @@ series <- function(d, pipe, col_true, col_null) {
   }
 }
 
-draw <- function(out_png, show_pre, ylim_shared) {
+draw <- function(out_png, show_pure, ylim_shared) {
   png(out_png, width = fig_width, height = fig3_height, units = "in", res = 300,
       pointsize = font_size)
   par(mfrow = c(1, 2), mgp = c(2.0, 0.55, 0), las = 1, tcl = -0.3, cex.axis = 0.9)
@@ -61,18 +63,19 @@ draw <- function(out_png, show_pre, ylim_shared) {
        xaxt = "n", yaxt = "n", xlab = "",
        ylab = sprintf("Fraction of compounds recovered at %g ppm", pick_ppm))
   axis(2, at = y_ticks)
-  axis_slant(cb_conc)
-  mtext(expression("Concentration of each compound ("*mu*"M)"), side = 1, line = 2.9)
-  if (show_pre)
-    for (p in names(pipe_col)) {
-      z <- rec[stage == "pre" & tol == pick_ppm & pipeline == p][order(uM)]
-      lines(z$uM, z$true, type = "b", col = pipe_col[[p]], lwd = line_w,
-            pch = pipe_pch[[p]], cex = 1.2, lty = 2)
-    }
+  tick_labels(cb_conc, ifelse(cb_conc >= 10, sprintf("%.1f", cb_conc), cb_conc))
+  mtext(expression("Concentration of each compound ("*mu*"M)"), side = 1, line = 1.8)
   for (p in c("DIMSpy", "PeakFuseR")) series(a, p, "true", "null")
+  # the single wells were inoculated at the highest mixture concentration, so these sit a
+  # little to its right rather than on top of the series
+  if (show_pure)
+    for (p in names(pipe_col))
+      points(pure[pipeline == p & tol == pick_ppm]$uM * 1.26,
+             pure[pipeline == p & tol == pick_ppm]$fraction,
+             pch = pure_pch, col = pipe_col[[p]], cex = 1.6, lwd = line_w + 0.4)
   legend("topleft", bty = "n", cex = 0.95, col = "grey30",
          lwd = line_w, lty = c(1, 3), seg.len = 2.4,
-         legend = c("true mass", "mean of decoy masses"))
+         legend = c("true", "decoy"))
   legend("topright", bty = "n", cex = 0.95, pch = pipe_pch, pt.cex = 1.2,
          col = pipe_col, legend = names(pipe_col))
   mtext("A", side = 3, adj = 0, line = 0.2, font = 2, cex = panel_letter_cex)
@@ -82,25 +85,15 @@ draw <- function(out_png, show_pre, ylim_shared) {
   plot(NA, xlim = range(tolerances), ylim = ylim_shared, log = "x", xaxt = "n", yaxt = "n",
        xlab = "", ylab = "Mean fraction of compounds recovered")
   axis(2, at = y_ticks)
-  axis(1, at = tolerances)
+  tick_labels(tolerances)
   # both axis labels are expressions so they share a baseline across the panels
-  mtext(expression("Matching tolerance (ppm)"), side = 1, line = 2.9)
-  if (show_pre)
-    for (p in names(pipe_col)) {
-      z <- rec_tol[stage == "pre" & pipeline == p][order(tol)]
-      lines(z$tol, z$true, type = "b", col = pipe_col[[p]], lwd = line_w,
-            pch = pipe_pch[[p]], cex = 1.2, lty = 2)
-    }
+  mtext(expression("Matching tolerance (ppm)"), side = 1, line = 1.8)
   for (p in c("DIMSpy", "PeakFuseR")) series(b, p, "true", "null")
-  if (show_pre)
-    legend("topleft", bty = "n", cex = 0.95, col = "grey30",
-           lwd = line_w, lty = c(2, 1), seg.len = 2.4,
-           legend = c("pre background removal", "post background removal"))
   mtext("B", side = 3, adj = 0, line = 0.2, font = 2, cex = panel_letter_cex)
   invisible(dev.off())
   cat("  wrote", basename(out_png), "\n")
 }
 # headroom above 1 is for the legends, which sit over the top of the panel: the widest
 # bootstrap interval reaches 1.0, so the legend needs to clear that
-draw(file.path(out, "figure3_cb_validation.png"), show_pre = FALSE, ylim_shared = c(0, 1.14))
-draw(file.path(out, "figure3_cb_validation_prepost.png"), show_pre = TRUE, ylim_shared = c(0, 1.26))
+draw(file.path(out, "figure3_cb_validation.png"), show_pure = TRUE, ylim_shared = c(0, 1.14))
+draw(file.path(out, "figure3_cb_validation_nopure.png"), show_pure = FALSE, ylim_shared = c(0, 1.14))

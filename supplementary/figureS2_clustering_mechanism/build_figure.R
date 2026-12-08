@@ -10,8 +10,10 @@
 # DIMSpy flags its min_fraction filter rather than applying it, so its peak lists are read
 # with fraction_flag == 1.
 #
-# PeakFuseR: collapse_ppm 5, snr_threshold 0, min_fraction 0.15.
-# DIMSpy: process_scans ppm 2, snr_thres 0, ringing_thres 0.001, min_fraction 0.1.
+# Both programs at the operating point selected in Figure 2.
+# PeakFuseR combo 10407: collapse_ppm 5, min_fraction 0.15, snr_threshold 0,
+#   coef_mode per_subset, metric BIC, var_percentile 75.
+# DIMSpy combo 514: process_scans ppm 2, snr_thres 0, ringing_thres 0.001, min_fraction 0.1.
 suppressPackageStartupMessages(library(data.table))
 FIG_DIR <- dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[1])))
@@ -73,7 +75,7 @@ draw <- function() {
   yl <- max(sapply(D, function(d) {
     rw <- d$raw[mz >= lo & mz <= hi]; dp <- d$ds[mz >= lo & mz <= hi]
     max(c(rw$log_snr, if (nrow(dp)) log(dp$snr) else 0), 0) })) * 1.3
-  par(mfrow = c(1, 2), mgp = c(2.6, 0.7, 0), las = 1)
+  par(mfrow = c(1, 2), mgp = c(2.6, 0.7, 0), las = 1, lend = 1)
   for (d in D) {
     first <- d$t == "2a_G07"
     par(mar = if (first) c(4.4, 4.4, 2.8, 1.6) else c(4.4, 4.4, 2.8, 2.8))

@@ -12,7 +12,7 @@
 FIG_DIR <- dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[1])))
 
-source(file.path(FIG_DIR, "..", "_common", "figure_common.R"))
+source(file.path(FIG_DIR, "..", "common", "figure_common.R"))
 
 ##############################
 # Figure 4: load and prepare the two feature matrices
@@ -254,10 +254,13 @@ legend("topleft", inset = c(0.03, 0.01), bty = "n", lwd = line_w, pch = c(16, 17
 mtext("A", side = 3, adj = 0, line = 0.5, font = 2, cex = panel_letter_cex)
 
 # Panel B -- Oversplit features
+b_range <- range(c(pf_excl, pf_cooc, ds_excl, ds_cooc))
+b_ylim <- c(b_range[1] - diff(b_range) * 0.04, b_range[2] + diff(b_range) * 0.42)
 plot(NA, xlim = range(x_bins) + c(-0.5, 0.5),
-     ylim = padded_range(c(pf_excl, pf_cooc, ds_excl, ds_cooc)),
-     xaxt = "n", xlab = "",
+     ylim = b_ylim,
+     xaxt = "n", yaxt = "n", xlab = "",
      ylab = sprintf("Fraction of m/z features within %g ppm of another feature", neighbour_ppm))
+axis(2, at = seq(0, 1, 0.2))
 axis_45(x_bins, bin_lab)
 mtext("m/z bin", side = 1, line = 3.9)
 lines(x_bins, ds_cooc, type = "b", col = dimspy_col, lwd = line_w, pch = 17)
@@ -332,7 +335,9 @@ lines(sp_grid, sp_fit_peakfuser, col = peakfuser_col, lwd = series_lwd)
 legend("topleft", inset = c(0.03, 0.01), bty = "n", pch = c(16, NA, 16, NA),
        lwd = series_lwd, lty = c(1, 3, 1, 3), pt.cex = series_cex,
        col = c(peakfuser_col, peakfuser_col, dimspy_col, dimspy_col),
-       legend = c("PeakFuseR", "PeakFuseR, pre background removal",
-                  "DIMSpy", "DIMSpy, pre background removal"))
+       legend = c("PeakFuseR, post background removal",
+                  "PeakFuseR, pre background removal",
+                  "DIMSpy, post background removal",
+                  "DIMSpy, pre background removal"))
 mtext("D", side = 3, adj = 0, line = 0.5, font = 2, cex = panel_letter_cex)
 invisible(dev.off())

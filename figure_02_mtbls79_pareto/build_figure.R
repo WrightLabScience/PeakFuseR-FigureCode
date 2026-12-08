@@ -12,7 +12,7 @@
 suppressPackageStartupMessages(library(data.table))
 FIG_DIR <- dirname(normalizePath(sub("^--file=", "",
   grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[1])))
-source(file.path(FIG_DIR, "..", "_common", "figure_common.R"))
+source(file.path(FIG_DIR, "..", "common", "figure_common.R"))
 
 ##############################
 # Params
@@ -61,6 +61,8 @@ par(mar = c(3.4, 5.0, 0.8, 0.8), mgp = c(2.0, 0.55, 0), las = 1, tcl = -0.3,
 plot(NA, xlim = range(a$x), ylim = range(a$y), xaxt = "n",
      xlab = "Number of features retained", ylab = "")
 axis(1, at = log10(ticks), labels = format(ticks, big.mark = ",", scientific = FALSE))
+minor <- log10(as.numeric(outer(2:9, ticks)))
+axis(1, at = minor[minor >= min(a$x) & minor <= max(a$x)], labels = FALSE, tcl = -0.15)
 mtext(y_label1, side = 2, line = 3.8, las = 0)
 mtext(y_label2, side = 2, line = 2.8, las = 0)
 # cloud first, every point, heavily transparent
@@ -76,10 +78,12 @@ for (p in c("DIMSpy", "PeakFuseR")) {
   points(f$x, f$y, pch = 21, cex = 0.45, lwd = 0.4, bg = pipe_col[[p]], col = "white")
 }
 # chosen operating points
-points(op1$x, op1$y, pch = 24, cex = 1.5, lwd = 1.4, col = "black",
+points(op1$x, op1$y, pch = 24, cex = 1.0, lwd = 1.1, col = "black",
        bg = pipe_col[op1$pipeline])
-arrow_x <- c(4.98, 5.68)
-arrow_y <- c(0.268, 0.291)
+usr0 <- par("usr")
+frac <- 0.17                       # arrow length, as a fraction of each axis
+arrow_x <- c(4.98, 4.98 + frac * diff(usr0[1:2]))
+arrow_y <- c(0.268, 0.268 + frac * diff(usr0[3:4]))
 arrows(arrow_x[1], arrow_y[1], arrow_x[2], arrow_y[2], length = 0.09, lwd = 1.6)
 # the label rides along the arrow, so its angle is measured on the device: in user units a
 # log x axis and the square plot region would both distort it
@@ -92,6 +96,6 @@ legend("bottomleft", bty = "n", inset = c(0.02, 0.02), cex = 0.85,
        legend = c("PeakFuseR", "DIMSpy", "operating point"),
        col = c(peakfuser_col, dimspy_col, "black"),
        pch = c(21, 21, 24), pt.bg = c(peakfuser_col, dimspy_col, "white"),
-       pt.cex = c(0.45, 0.45, 1.5), pt.lwd = c(0.4, 0.4, 1.4),
+       pt.cex = c(0.45, 0.45, 1.0), pt.lwd = c(0.4, 0.4, 1.1),
        lwd = c(line_w, line_w, NA))
 dev.off()
